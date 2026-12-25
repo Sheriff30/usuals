@@ -1,0 +1,39 @@
+{
+  "title": "Where your club talks between meet-ups",
+  "subtitle": "Usuals is messaging for clubs of friends: the run club, the Friday crew, the book club. The next meet-up is always in view, and you can see who's coming.",
+  "guest": "Try as guest",
+  "guestHint": "No sign-up needed. You land in a run club 45 minutes before its run.",
+  "signUp": "Sign up",
+  "signIn": "Sign in",
+  "open": "Open your clubs",
+  "start": "Start your club",
+  "featuresTitle": "Built for the people who always turn up",
+  "features": {
+    "meetup": {
+      "title": "The next meet-up, always in view",
+      "text": "Day, time, place and who's going stay at the top of the channel, not under 200 messages."
+    },
+    "threads": {
+      "title": "Side conversations that stay on the side",
+      "text": "Reply in a thread, so the shoe sale doesn't bury tonight's route."
+    },
+    "presence": {
+      "title": "See who's around",
+      "text": "Presence, typing, reactions and photos, live for everyone in the club."
+    },
+    "private": {
+      "title": "Private when it needs to be",
+      "text": "Private channels and direct messages reach only the people in them."
+    }
+  },
+  "closingTitle": "Your friends are already a club. Give it a home.",
+  "footer": "Usuals is a portfolio project. Please don't post anything private.",
+  "preview": {
+    "club": "Lockside Runners",
+    "day": "Tonight",
+    "title": "Canal loop to Lock 17",
+    "going": "I'm going",
+    "first": "Is the towpath lit past Lock 12?",
+    "second": "Lit as far as 14, then it's head torches."
+  }
+}

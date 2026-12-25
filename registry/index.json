@@ -1,0 +1,77 @@
+[
+  {
+    "id": "invite-members-dialog",
+    "title": "Invite members dialog",
+    "level": "organism",
+    "family": "team",
+    "description": "A dialog to invite people by email with a role, validation and per-address errors.",
+    "tags": [
+      "invite",
+      "members",
+      "team",
+      "email",
+      "roles"
+    ],
+    "dependsOn": [],
+    "packages": {},
+    "routes": [],
+    "nav": []
+  },
+  {
+    "id": "search-field",
+    "title": "Search field",
+    "level": "molecule",
+    "family": "search",
+    "description": "A search input with debounced, keyboard-navigable suggestions.",
+    "tags": [
+      "search",
+      "autocomplete",
+      "combobox",
+      "suggestions"
+    ],
+    "dependsOn": [],
+    "packages": {},
+    "routes": [],
+    "nav": []
+  },
+  {
+    "id": "system-pages",
+    "title": "System pages",
+    "level": "template",
+    "family": "system",
+    "description": "404, 500, maintenance and no-access pages.",
+    "tags": [
+      "error",
+      "404",
+      "500",
+      "403",
+      "maintenance",
+      "permission",
+      "not found"
+    ],
+    "dependsOn": [],
+    "packages": {},
+    "routes": [
+      {
+        "path": "*",
+        "component": "NotFoundPage",
+        "layout": "bare",
+        "titleKey": "notFound.title"
+      },
+      {
+        "path": "/maintenance",
+        "component": "MaintenancePage",
+        "layout": "bare",
+        "titleKey": "maintenance.title"
+      },
+      {
+        "path": "/no-access",
+        "component": "NoAccessPage",
+        "layout": "app",
+        "titleKey": "noAccess.title"
+      }
+    ],
+    "nav": [],
+    "errorElement": "ServerErrorPage"
+  }
+]

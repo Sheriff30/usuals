@@ -1,0 +1,58 @@
+/** The emoji on offer. Each has a name in the `emoji` part of chat.json. */
+export const EMOJI = {
+  thumbsUp: '👍',
+  heart: '❤️',
+  joy: '😂',
+  fire: '🔥',
+  party: '🎉',
+  clap: '👏',
+  raised: '🙌',
+  muscle: '💪',
+  smile: '😄',
+  wink: '😉',
+  love: '😍',
+  cool: '😎',
+  think: '🤔',
+  wow: '😮',
+  sad: '😢',
+  sob: '😭',
+  angry: '😠',
+  sweat: '😅',
+  upside: '🙃',
+  sleepy: '😴',
+  please: '🙏',
+  wave: '👋',
+  ok: '👌',
+  thumbsDown: '👎',
+  eyes: '👀',
+  hundred: '💯',
+  star: '⭐',
+  check: '✅',
+  cross: '❌',
+  question: '❓',
+  rocket: '🚀',
+  trophy: '🏆',
+  run: '🏃',
+  bike: '🚴',
+  game: '🎮',
+  book: '📚',
+  film: '🎬',
+  popcorn: '🍿',
+  beer: '🍻',
+  coffee: '☕',
+  cake: '🍰',
+  pizza: '🍕',
+  sun: '☀️',
+  rain: '🌧️',
+  torch: '🔦',
+  dog: '🐶',
+  cat: '🐱',
+  bell: '🔔',
+} as const;
+
+export type EmojiName = keyof typeof EMOJI;
+
+export const QUICK_EMOJI: EmojiName[] = ['thumbsUp', 'heart', 'joy', 'fire'];
+
+export const emojiName = (emoji: string): EmojiName | undefined =>
+  (Object.keys(EMOJI) as EmojiName[]).find((name) => EMOJI[name] === emoji);

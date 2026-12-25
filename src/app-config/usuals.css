@@ -1,0 +1,269 @@
+/*
+ * Usuals' design tokens (DESIGN.md), laid over the RSK kit's. Two parts:
+ *   1. a club's two colours and everything derived from them, recalculated on every [data-club];
+ *   2. the kit's own roles (canvas, fg, accent…) pointed at them, so kit components take the club's colours.
+ * DESIGN.md's names map as: ground → canvas, card → surface-sunken, ink/ink-2/ink-3 → fg/fg-muted/fg-subtle,
+ * rule → border, rule-control → border-strong, accent → club-accent (the kit's `accent` is its button colour).
+ */
+:root {
+  /* Outside any club (toasts, confirmations): the neutral pair. */
+  --club: #121417;
+  --club-accent: #e4e7eb;
+  --shell: #121417;
+  --shell-line: #2a2e34;
+  --shell-text: #e4e7eb;
+  --shell-muted: #9ba1a9;
+  --presence: #4ade80;
+  --elevation-sm: 0 0.25rem 0.75rem rgb(18 20 23 / 0.08);
+  --elevation-md: 0 0.25rem 0.875rem rgb(18 20 23 / 0.18);
+  --elevation-lg: 0 1rem 2.5rem rgb(18 20 23 / 0.16);
+}
+
+[data-club='towpath'] {
+  --club: #1e4a36;
+  --club-accent: #ffd60a;
+}
+[data-club='slate'] {
+  --club: #24273d;
+  --club-accent: #ff8a3d;
+}
+[data-club='oxblood'] {
+  --club: #6b1f2a;
+  --club-accent: #f2b33d;
+}
+[data-club='petrol'] {
+  --club: #0f3d5c;
+  --club-accent: #f0584f;
+}
+[data-club='plum'] {
+  --club: #3b1f4a;
+  --club-accent: #7ee0b5;
+}
+[data-club='midnight'] {
+  --club: #1f2a68;
+  --club-accent: #ff9ec4;
+}
+[data-club='lagoon'] {
+  --club: #0d4a47;
+  --club-accent: #ffb088;
+}
+[data-club='cocoa'] {
+  --club: #4a2d1e;
+  --club-accent: #8ed1ff;
+}
+[data-club='neutral'] {
+  --club: #121417;
+  --club-accent: #e4e7eb;
+}
+
+:root,
+.light,
+[data-club] {
+  --club-deep: oklch(from var(--club) calc(l - 0.045) c h);
+  --club-active: oklch(from var(--club) calc(l + 0.06) calc(c * 1.05) h);
+  --on-club: #ffffff;
+  --on-club-muted: oklch(from var(--club) 0.86 min(calc(c * 0.45), 0.06) h);
+  --on-club-accent: oklch(from var(--club) 0.22 0.02 h);
+  --card-edge: oklch(from var(--club) 0.87 min(calc(c * 0.3), 0.03) h);
+  --mention: oklch(from var(--club-accent) 0.945 min(calc(c * 0.35), 0.07) h);
+  --danger: #c2362b;
+  --danger-tint: oklch(from var(--danger) 0.975 0.015 h);
+
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: oklch(from var(--club) 0.965 min(calc(c * 0.18), 0.014) h);
+  --overlay: rgb(18 20 23 / 0.4);
+  --fg: oklch(from var(--club) 0.22 0.02 h);
+  --fg-muted: oklch(from var(--club) 0.42 0.02 h);
+  --fg-subtle: oklch(from var(--club) 0.5 0.018 h);
+  --fg-hover: var(--club-active);
+  --fg-pressed: var(--club-active);
+  --border: oklch(from var(--club) 0.925 min(calc(c * 0.2), 0.012) h);
+  --border-subtle: var(--border);
+  --border-strong: oklch(from var(--club) 0.6 min(calc(c * 0.3), 0.03) h);
+  --accent: var(--club);
+  --accent-fg: var(--on-club);
+  --accent-hover: var(--club-active);
+  --accent-subtle: var(--surface-sunken);
+  --ring: var(--club);
+  --ink: var(--club);
+  /* Fields take a coloured border on focus, not the kit's underline. */
+  --ink-thickness: 0px;
+  --hover: var(--surface-sunken);
+}
+
+@theme inline {
+  --color-club: var(--club);
+  --color-club-accent: var(--club-accent);
+  --color-club-deep: var(--club-deep);
+  --color-club-active: var(--club-active);
+  --color-on-club: var(--on-club);
+  --color-on-club-muted: var(--on-club-muted);
+  --color-on-club-accent: var(--on-club-accent);
+  /* DESIGN.md's ink-3: 4.5:1 here, where the kit's own fg-subtle is for marks only. */
+  --color-meta: var(--fg-subtle);
+  --color-card-edge: var(--card-edge);
+  --color-mention: var(--mention);
+  --color-danger-tint: var(--danger-tint);
+  --color-shell: var(--shell);
+  --color-shell-line: var(--shell-line);
+  --color-shell-text: var(--shell-text);
+  --color-shell-muted: var(--shell-muted);
+  --color-presence: var(--presence);
+}
+
+@theme {
+  --font-display: 'Antonio Variable', 'Arial Narrow', var(--font-brand-arabic, 'Noto Kufi Arabic'), sans-serif;
+
+  /* DESIGN.md's text sizes under the kit's names. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-xl: 1.25rem;
+
+  /* xs, sm and lg of DESIGN.md; its md, for avatars and rows, is `tile`. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-tile: 0.625rem;
+
+  --spacing-control-md: 2.25rem;
+  --spacing-control-lg: 2.75rem;
+  --spacing-switcher: 4.75rem;
+  --spacing-rail: 17rem;
+  --spacing-thread: 25rem;
+  --container-log: 55rem;
+  --container-photo: 21.25rem;
+  /* Where the meet-up row wraps, by the header's own width. */
+  --container-meetup-two: 51.25rem;
+  --container-meetup-tight: 26.25rem;
+  /* Arabic writes the countdown and the day in full, so the row runs out of room sooner. */
+  --container-meetup-snug: 32rem;
+  --container-meetup-three: 22.5rem;
+
+  --breakpoint-tablet: 47.5rem;
+  --breakpoint-desktop: 68.75rem;
+  --breakpoint-wide: 80rem;
+}
+
+/* DESIGN.md's text styles: family, size, weight, line height and tracking together. */
+@utility type-display-2xs {
+  font: 600 0.6875rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility type-display-xs {
+  font: 600 0.875rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility type-display-sm {
+  font: 600 1.0625rem/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@utility type-display-md {
+  font: 600 1.375rem/1.1 var(--font-display);
+  letter-spacing: 0.01em;
+}
+@utility type-display-lg {
+  font: 700 2.125rem/1 var(--font-display);
+}
+@utility type-hero {
+  font: 700 clamp(3rem, 8vw, 5rem) / 0.95 var(--font-display);
+}
+@utility type-xs {
+  font: 400 0.8125rem/1.3 var(--font-sans);
+}
+@utility type-xs-strong {
+  font: 600 0.8125rem/1 var(--font-sans);
+}
+@utility type-sm {
+  font: 400 0.875rem/1.4 var(--font-sans);
+}
+@utility type-sm-strong {
+  font: 600 0.875rem/1 var(--font-sans);
+}
+@utility type-base {
+  font: 400 1rem/1.55 var(--font-sans);
+}
+@utility type-base-strong {
+  font: 700 1rem/1.3 var(--font-sans);
+}
+
+/* The focus ring is the accent on a club's colour, and white on the shell. */
+@utility ring-on-club {
+  --ring: var(--club-accent);
+}
+@utility ring-on-shell {
+  --ring: #ffffff;
+}
+@utility elevation-md {
+  box-shadow: var(--elevation-md);
+}
+@utility elevation-lg {
+  box-shadow: var(--elevation-lg);
+}
+
+/* Arabic has no capitals, tracking breaks its joined letters, and its marks need more room above and below. */
+[lang='ar'] [class*='type-display'] {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+[lang='ar'] .type-hero {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.35;
+}
+[lang='ar'] .type-display-sm {
+  font-size: 0.9375rem;
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@utility typing-dot {
+  animation: typing-dot 1.2s infinite ease-out;
+
+  &:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* DESIGN.md gives dialogs a 1px ring and a soft shadow, where the kit draws a heavy rule along the top. */
+@layer base {
+  /* In a layer below the kit's, because !important turns the order of layers round. */
+  [data-slot='dialog-content'] {
+    border-start-start-radius: var(--radius-lg) !important;
+    border-start-end-radius: var(--radius-lg) !important;
+  }
+}
+[data-slot='dialog-content'] {
+  box-shadow:
+    0 0 0 1px var(--border),
+    var(--elevation-lg);
+}
+[data-slot='dialog-content']::before {
+  display: none;
+}
+/* The kit submits in ink; here the main action of a dialog is in the club's colour, as it is on every screen. */
+[data-slot='dialog-content'] button[type='submit'] {
+  background-color: var(--club);
+  color: var(--on-club);
+}
+[data-slot='dialog-content'] button[type='submit']:hover {
+  background-color: var(--club-active);
+}

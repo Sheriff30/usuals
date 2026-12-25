@@ -1,0 +1,58 @@
+/* The brand fonts, served with the app: no font host is contacted at build or run time. */
+@import '@fontsource-variable/albert-sans';
+@import '@fontsource-variable/antonio';
+@import '@fontsource-variable/noto-kufi-arabic';
+@import '@fontsource-variable/spline-sans-mono';
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@import './styles/palette.css';
+@import './styles/tokens.css';
+@import './app-config/accent.css';
+@import './styles/theme.css';
+@import './styles/utilities.css';
+@import './styles/motion.css';
+@import './app-config/usuals.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* The families the imports above register; theme.css builds the per-glyph stacks (Latin, then Arabic) from them. */
+:root {
+  --font-brand-sans: 'Albert Sans Variable';
+  --font-brand-arabic: 'Noto Kufi Arabic Variable';
+  --font-brand-mono: 'Spline Sans Mono Variable';
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-fg max-w-[100dvw] overflow-x-hidden font-sans;
+  }
+
+  [dir='rtl'] body {
+    line-height: 1.7;
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply bg-border-strong rounded-full;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
