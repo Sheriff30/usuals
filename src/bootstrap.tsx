@@ -26,7 +26,13 @@ let isWatching = false;
 const watchSession = () => {
   if (isWatching) return;
   isWatching = true;
-  void authApi.onSessionEnded(() => notifyUnauthorized());
+  void authApi.onSessionEnded(() => {
+    // Our own signing out ends here too: signing out a second time would wait its turn and end the next session. The
+    // timeout lets Supabase finish first, as its docs ask of anything that calls it back.
+    setTimeout(() => {
+      if (readSession()) notifyUnauthorized();
+    });
+  });
 };
 
 export function renderApp(container: HTMLElement) {
