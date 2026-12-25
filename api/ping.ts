@@ -1,9 +1,12 @@
-/** Called once a day (vercel.json): reaches the database, so Supabase's free tier doesn't pause the project. */
+/**
+ * Called once a day (vercel.json): reaches the database, so Supabase's free tier doesn't pause the project. It only clears
+ * rows nobody needs, so a call from anyone else does no harm; CRON_SECRET, when set, still turns them away.
+ */
 import { createClient } from '@supabase/supabase-js';
 
 export async function GET(request: Request): Promise<Response> {
   const { CRON_SECRET, SUPABASE_SECRET_KEY, VITE_SUPABASE_URL } = process.env;
-  if (!CRON_SECRET || request.headers.get('authorization') !== `Bearer ${CRON_SECRET}`) return new Response(null, { status: 401 });
+  if (CRON_SECRET && request.headers.get('authorization') !== `Bearer ${CRON_SECRET}`) return new Response(null, { status: 401 });
   if (!SUPABASE_SECRET_KEY || !VITE_SUPABASE_URL) return new Response(null, { status: 503 });
 
   const server = createClient(VITE_SUPABASE_URL, SUPABASE_SECRET_KEY, { auth: { persistSession: false } });

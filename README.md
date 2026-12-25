@@ -27,12 +27,12 @@ pnpm dev
 
 The guest club at `/guest` needs no Supabase project. For members, apply `supabase/migrations` in order. `supabase/seed.sql` adds a sample club.
 
-| Variable                        | Where               | What                                                         |
-| ------------------------------- | ------------------- | ------------------------------------------------------------ |
-| `VITE_SUPABASE_URL`             | `.env` and the host | The project's address                                        |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | `.env` and the host | The public key. Row level security is what protects the data |
-| `SUPABASE_SECRET_KEY`           | the host only       | For `api/`. Never in a `VITE_` variable, never in git        |
-| `CRON_SECRET`                   | the host only       | Any long random text. Lets only the host call `/api/ping`    |
+| Variable                        | Where               | What                                                                |
+| ------------------------------- | ------------------- | ------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`             | `.env` and the host | The project's address                                               |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | `.env` and the host | The public key. Row level security is what protects the data        |
+| `SUPABASE_SECRET_KEY`           | the host only       | For `api/`. Never in a `VITE_` variable, never in git               |
+| `CRON_SECRET`                   | the host only       | Optional. Any long random text. Lets only the host call `/api/ping` |
 
 ## Design decisions
 
