@@ -4,7 +4,7 @@ A real-time messaging app for clubs of friends, with channels, threads, reaction
 
 **Challenge:** [Group chat app on Frontend Mentor](https://www.frontendmentor.io/challenges/group-chat-app) · **Path:** full-stack
 
-**Live URL:** not deployed yet
+**Live URL:** [usuals-flax.vercel.app](https://usuals-flax.vercel.app) · **Guest URL:** [usuals-flax.vercel.app/guest](https://usuals-flax.vercel.app/guest)
 
 ## Tech stack
 

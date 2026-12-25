@@ -19,5 +19,5 @@ Real-time chat for clubs of friends: a Frontend Mentor product challenge, on the
 ## Progress
 
 - All seven stages are written. The database in the `usuals` Supabase project (Sheriff30's Org) has every migration in `supabase/migrations` and the sample club.
-- Not deployed: needs a GitHub repository, a Vercel project and its two server-only variables (see README).
-- Not yet tried against the live services: link previews and the daily ping (they run only on Vercel), and reset emails (they need an SMTP sender in Supabase).
+- Live at https://usuals-flax.vercel.app. Vercel deploys every push to `main` of `Sheriff30/usuals`. Emails go out through Gmail SMTP, set in Supabase.
+- Not yet tried against the live services: link previews on a real message, and two real accounts talking.
